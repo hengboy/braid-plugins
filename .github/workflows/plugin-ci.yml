@@ -1,0 +1,39 @@
+name: plugin-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: hengboy/braid
+          path: braid
+      - uses: dtolnay/rust-toolchain@1.94
+      - name: Build Braid CLI
+        run: cargo build --manifest-path braid/Cargo.toml -p braid-cli --locked
+      - name: Validate plugins and catalog
+        run: |
+          for dir in plugins/*/; do
+            braid/target/debug/braid plugin validate "$dir"
+          done
+          braid/target/debug/braid plugin validate ./braid-catalog.json
+      - name: Validate catalog pins and hashes
+        run: node scripts/check-catalog.mjs
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: Plugin sidecar tests
+        run: |
+          pnpm install
+          pnpm test

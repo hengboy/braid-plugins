@@ -1,0 +1,12 @@
+{
+  "name": "braid-plugins",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "check:catalog": "node scripts/check-catalog.mjs"
+  },
+  "devDependencies": {
+    "vitest": "5.1.1"
+  }
+}

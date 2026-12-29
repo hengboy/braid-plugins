@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hengboy/braid-plugins/main/schemas/braid-plugin.schema.json",
+  "title": "Braid plugin manifest",
+  "description": "Strict braid-plugin.json manifest (schema braid-plugin).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "publisher", "name", "version", "execution", "engines"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema": { "const": "braid-plugin" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,47}$" },
+    "publisher": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,47}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$" },
+    "description": { "type": "string" },
+    "license": { "type": "string" },
+    "repository": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "homepage": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "execution": { "enum": ["data", "declarative", "sandboxed-ui", "sidecar"] },
+    "engines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["braid"],
+      "properties": {
+        "braid": { "type": "string", "pattern": "^>=\\d+\\.\\d+\\.\\d+$" }
+      }
+    },
+    "main": { "type": "string" },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "thread:read",
+          "thread:wakeup",
+          "agent:spawn",
+          "agent:orchestrate",
+          "worktree:manage",
+          "approval:request",
+          "workspace:read",
+          "storage:own",
+          "settings:own",
+          "mcp:register",
+          "notifications:show",
+          "providers:read"
+        ]
+      }
+    },
+    "contributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "title", "ui", "entry"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "title": { "type": "string", "minLength": 1 },
+              "ui": { "const": "components" },
+              "entry": { "type": "string", "minLength": 1 },
+              "icon": { "type": "string" }
+            }
+          }
+        },
+        "settings": { "type": "array", "items": { "type": "object" } },
+        "settingsSections": { "type": "array", "items": { "type": "object" } },
+        "composerMentions": { "type": "array", "items": { "type": "string" } },
+        "commands": { "type": "array", "items": { "type": "object" } },
+        "mcpServers": { "type": "array", "items": { "type": "object" } },
+        "agents": { "type": "array", "items": { "type": "object" } },
+        "skills": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "description"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^/[a-z0-9][a-z0-9-]{1,47}$" },
+              "description": { "type": "string", "minLength": 1, "maxLength": 240 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hengboy/braid-plugins/main/schemas/braid-catalog.schema.json",
+  "title": "Braid plugin catalog",
+  "description": "braid-catalog.json catalog format version 1 with Git-pinned plugin releases.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "catalogVersion", "name", "owner", "plugins"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema": { "const": "braid-catalog" },
+    "catalogVersion": { "const": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "owner": { "type": "string", "minLength": 1 },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "description", "categories", "source", "releases"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,47}\\.[a-z0-9][a-z0-9-]{1,47}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" },
+          "categories": { "type": "array", "items": { "type": "string" } },
+          "official": { "type": "boolean" },
+          "license": { "type": "string" },
+          "repository": { "type": "string", "pattern": "^https://" },
+          "homepage": { "type": "string", "pattern": "^https://" },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "url", "ref"],
+            "properties": {
+              "kind": { "const": "git" },
+              "url": { "type": "string", "minLength": 1 },
+              "ref": { "type": "string", "minLength": 1 },
+              "path": { "type": "string" }
+            }
+          },
+          "releases": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["version", "commit", "contentHash", "execution", "minimumBraid", "capabilities"],
+              "properties": {
+                "version": { "type": "string", "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$" },
+                "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+                "contentHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "execution": { "enum": ["data", "declarative", "sandboxed-ui", "sidecar"] },
+                "minimumBraid": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+                "changelog": { "type": "string" },
+                "capabilities": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
