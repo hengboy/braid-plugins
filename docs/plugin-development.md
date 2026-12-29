@@ -65,7 +65,7 @@ Important caveats:
 - Inspect a package with `braid plugin inspect <path>`.
 - Use `braid plugin create <dir> --template <data|declarative|sandboxed-ui|sidecar>` to start from a valid template.
 - Load a development package locally (Braid's local install path) before publishing.
-- Sidecar plugins should include protocol tests covering `activate`, `panel.render`, `panel.action`, `command.invoke` and `deactivate`; the `tests/` directory contains the Agent Team sidecar suite as a reference.
+- Sidecar plugins should include protocol tests covering `activate`, `panel.render`, `panel.action`, `command.invoke` and `deactivate`.
 - Do not execute untrusted plugin code in CI during validation; validation is offline and static.
 
 ## 6. Catalog metadata

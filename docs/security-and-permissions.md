@@ -19,7 +19,6 @@ Sidecars may call only the documented `host.*` methods. Common ones include:
 - Isolated storage: `host.storage.get/set/delete/list` (1 MiB per value, 16 MiB total)
 - Providers: `host.providers.list` (never exposes API keys or credentials)
 - Workspace context: `host.workspace.read_info`
-- Agent Team: `host.agent_team.agents.*`, `host.agent_team.playbooks.list`, `host.agent_team.policy.*`
 - Notifications: `host.notifications.show` (rate limited)
 - UI refresh: `host.ui.invalidate`
 
