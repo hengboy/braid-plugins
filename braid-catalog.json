@@ -1,0 +1,96 @@
+{
+  "schema": "braid-catalog",
+  "catalogVersion": 1,
+  "name": "Braid Official Plugins",
+  "owner": "braid",
+  "plugins": [
+    {
+      "id": "braid.agent-team",
+      "name": "Agent Team",
+      "description": "Multi-agent Agent Team workflows with automatic lead feedback and orchestrator agents.",
+      "categories": ["agent-team", "agents"],
+      "official": true,
+      "repository": "https://github.com/hengboy/braid-plugins/tree/main/plugins/agent-team",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/hengboy/braid-plugins.git",
+        "ref": "main",
+        "path": "plugins/agent-team"
+      },
+      "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "f1f2f82dc26a9b9e9446912632dc1c23c1dfceae",
+          "contentHash": "43f542b87c3471924c4249564d753964397b3942b2759790132118f12bfc0f0e",
+          "execution": "sidecar",
+          "minimumBraid": "0.1.0",
+          "changelog": "Add Team Agents, Playbooks, heterogeneous routing, three-tab settings and declarative settings command.",
+          "capabilities": [
+            "thread:read",
+            "thread:wakeup",
+            "agent:spawn",
+            "agent:orchestrate",
+            "worktree:manage",
+            "approval:request",
+            "workspace:read",
+            "providers:read",
+            "storage:own",
+            "settings:own",
+            "mcp:register",
+            "notifications:show"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "braid.quick-prompts",
+      "name": "Quick Prompts",
+      "description": "Declarative prompt presets, palette commands and tone settings for faster composer workflows.",
+      "categories": ["productivity", "prompts"],
+      "official": true,
+      "repository": "https://github.com/hengboy/braid-plugins/tree/main/plugins/quick-prompts",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/hengboy/braid-plugins.git",
+        "ref": "main",
+        "path": "plugins/quick-prompts"
+      },
+      "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "f1f2f82dc26a9b9e9446912632dc1c23c1dfceae",
+          "contentHash": "992f09c693c2962b29b6dc626fe2b6e5f44aca57af189c7e5ab79a0327383459",
+          "execution": "declarative",
+          "minimumBraid": "0.1.0",
+          "changelog": "Add declarative settings section and prompt preset commands.",
+          "capabilities": ["settings:own"]
+        }
+      ]
+    },
+    {
+      "id": "braid.workspace-notes",
+      "name": "Workspace Notes",
+      "description": "Sandboxed component-tree workspace notes panel with declarative settings.",
+      "categories": ["notes", "ui"],
+      "official": true,
+      "repository": "https://github.com/hengboy/braid-plugins/tree/main/plugins/workspace-notes",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/hengboy/braid-plugins.git",
+        "ref": "main",
+        "path": "plugins/workspace-notes"
+      },
+      "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "f1f2f82dc26a9b9e9446912632dc1c23c1dfceae",
+          "contentHash": "8e4ed5ba404795bb3ff04ba5e0e36605cc179ffbf813dba05bd8d077f18ed459",
+          "execution": "sandboxed-ui",
+          "minimumBraid": "0.1.0",
+          "changelog": "Add component-tree notes panel and note settings.",
+          "capabilities": ["settings:own", "storage:own"]
+        }
+      ]
+    }
+  ]
+}
