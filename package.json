@@ -2,6 +2,7 @@
   "name": "braid-plugins",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.23.0",
   "scripts": {
     "test": "vitest run",
     "check:catalog": "node scripts/check-catalog.mjs"
